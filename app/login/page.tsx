@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import GoogleSignInButton from "@/components/google-sign-in-button";
 
 export default function LoginPage() {
@@ -10,6 +12,13 @@ export default function LoginPage() {
         </p>
 
         <GoogleSignInButton />
+
+        <p className="mt-6 text-sm">
+          New to CommunityCare?{" "}
+          <Link href="/register" className="link link-primary font-semibold">
+            Create an account
+          </Link>
+        </p>
       </section>
     </main>
   );

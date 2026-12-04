@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
-
+import ToastProvider from "@/components/toast-provider";
 import SiteFooter from "@/components/site-footer";
 import SiteHeader from "@/components/site-header";
 import { LIGHT_THEME, restoreThemeScript } from "@/lib/theme";
@@ -43,6 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <div className="flex-1">{children}</div>
         <SiteFooter />
+        <ToastProvider />
       </body>
     </html>
   );
