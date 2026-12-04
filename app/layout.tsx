@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
+
+import SiteFooter from "@/components/site-footer";
+import SiteHeader from "@/components/site-header";
+import { LIGHT_THEME, restoreThemeScript } from "@/lib/theme";
 
 import "./globals.css";
 
@@ -26,10 +31,19 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      data-theme="forest-marigold-light"
+      data-theme={LIGHT_THEME}
       className={`${dmSans.variable} ${dmSerifDisplay.variable}`}
+      suppressHydrationWarning
     >
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="flex min-h-dvh flex-col antialiased">
+        <Script id="restore-communitycare-theme" strategy="beforeInteractive">
+          {restoreThemeScript}
+        </Script>
+
+        <SiteHeader />
+        <div className="flex-1">{children}</div>
+        <SiteFooter />
+      </body>
     </html>
   );
 }
