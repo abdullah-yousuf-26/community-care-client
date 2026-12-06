@@ -1,48 +1,19 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
 
-import type { EventSummary } from "@/lib/public-events";
-
-const eventDateFormat = new Intl.DateTimeFormat("en-GB", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC",
-});
+import EventImage from "@/components/event-image";
+import { formatEventDate, type EventSummary } from "@/lib/public-events";
 
 export default function EventCard({ event }: { event: EventSummary }) {
-  const [imageFailed, setImageFailed] = useState(false);
-  const dateLabel = eventDateFormat.format(
-    new Date(`${event.eventDate}T00:00:00.000Z`),
-  );
-
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-box border border-base-300 bg-base-200">
       <div className="relative aspect-video bg-base-100">
-        {imageFailed ? (
-          <div className="grid h-full place-items-center px-4 text-sm text-base-content/70">
-            Image unavailable
-          </div>
-        ) : (
-          // The event organizer provides the image URL.
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={event.thumbnailUrl}
-            alt=""
-            loading="lazy"
-            referrerPolicy="no-referrer"
-            onError={() => setImageFailed(true)}
-            className="h-full w-full object-cover"
-          />
-        )}
+        <EventImage src={event.thumbnailUrl} />
 
         <time
           dateTime={event.eventDate}
           className="badge badge-accent absolute left-3 top-3 font-semibold"
         >
-          {dateLabel}
+          {formatEventDate(event.eventDate)}
         </time>
       </div>
 
