@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import AccountMenu from "@/components/account-menu";
 import ThemeToggle from "@/components/theme-toggle";
 
 export default function SiteHeader() {
@@ -8,7 +9,7 @@ export default function SiteHeader() {
       <div className="mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 px-5 py-4 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:gap-x-6 sm:px-8">
         <Link
           href="/"
-          className="w-fit font-heading-display text-xl text-primary sm:text-2xl"
+          className="w-fit font-heading-display text-lg text-primary sm:text-2xl"
         >
           CommunityCare
         </Link>
@@ -25,11 +26,9 @@ export default function SiteHeader() {
           </Link>
         </nav>
 
-        <div className="order-2 flex items-center gap-2 sm:order-3">
+        <div className="order-2 flex items-center gap-1 sm:order-3 sm:gap-2">
           <ThemeToggle />
-          <Link href="/login" className="btn btn-primary btn-sm">
-            Login
-          </Link>
+          <AccountMenu />
         </div>
       </div>
     </header>
